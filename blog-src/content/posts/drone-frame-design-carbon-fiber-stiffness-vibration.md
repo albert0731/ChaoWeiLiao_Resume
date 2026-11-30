@@ -4,7 +4,6 @@ titleEn: "Drone Frame Design: Carbon Fiber Frames, Stiffness and Vibration"
 date: "2026-11-28"
 slug: drone-frame-design-carbon-fiber-stiffness-vibration
 series: drone
-draft: true
 tags: ["無人機開發 52 週", "無人機機架", "碳纖維", "振動", "非紅供應鏈", "carbon fiber frame"]
 excerpt: "無人機機架怎麼選材、抓剛性和共振頻率？用碳纖維與鋁的官方數據、懸臂樑估算和飛控日誌確認振動，再談碳纖維非紅來源。附本週無人機新聞。"
 excerptEn: "Drone frame design: carbon fiber frame vs aluminum data, estimating arm resonance, checking vibration in flight logs, and non-red carbon fiber sourcing."
