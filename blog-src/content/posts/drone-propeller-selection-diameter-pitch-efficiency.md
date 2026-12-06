@@ -4,7 +4,6 @@ titleEn: "Drone Propeller Selection: Diameter, Pitch and Propeller Efficiency"
 date: "2026-12-05"
 slug: drone-propeller-selection-diameter-pitch-efficiency
 series: drone
-draft: true
 tags: ["無人機開發 52 週", "螺旋槳選型", "螺旋槳", "靜推力測試", "振動", "propeller efficiency"]
 excerpt: "無人機螺旋槳選型：用槳盤負載算直徑和效率的關係，用槳葉負載看葉片數，再講靜推力測試要量哪五個量、怎麼算 g/W 和 FM。附本週無人機新聞。"
 excerptEn: "Drone propeller selection: diameter, pitch, disk loading, blade loading, and a static thrust test plan to measure propeller efficiency in g/W and FM."

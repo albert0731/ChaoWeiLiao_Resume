@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>無人機螺旋槳選型：直徑、螺距與效率，靜推力測試怎麼做 | Drone Propeller Selection: Diameter, Pitch and Propeller Efficiency — 無人機與製造測試筆記</title>
+  <meta name="description" content="無人機螺旋槳選型：用槳盤負載算直徑和效率的關係，用槳葉負載看葉片數，再講靜推力測試要量哪五個量、怎麼算 g/W 和 FM。附本週無人機新聞。">
+  <link rel="canonical" href="https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-propeller-selection-diameter-pitch-efficiency.html">
+  <link rel="alternate" type="application/rss+xml" title="無人機與製造測試筆記" href="https://albert0731.github.io/ChaoWeiLiao_Resume/blog/feed.xml">
+  <meta property="og:site_name" content="無人機與製造測試筆記">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="無人機螺旋槳選型：直徑、螺距與效率，靜推力測試怎麼做 | Drone Propeller Selection: Diameter, Pitch and Propeller Efficiency — 無人機與製造測試筆記">
+  <meta property="og:description" content="無人機螺旋槳選型：用槳盤負載算直徑和效率的關係，用槳葉負載看葉片數，再講靜推力測試要量哪五個量、怎麼算 g/W 和 FM。附本週無人機新聞。">
+  <meta property="og:url" content="https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-propeller-selection-diameter-pitch-efficiency.html">
+  <meta property="og:image" content="https://albert0731.github.io/ChaoWeiLiao_Resume/blog/assets/images/drone/w49-disk-loading.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="無人機螺旋槳選型：直徑、螺距與效率，靜推力測試怎麼做 | Drone Propeller Selection: Diameter, Pitch and Propeller Efficiency — 無人機與製造測試筆記">
+  <meta name="twitter:description" content="無人機螺旋槳選型：用槳盤負載算直徑和效率的關係，用槳葉負載看葉片數，再講靜推力測試要量哪五個量、怎麼算 g/W 和 FM。附本週無人機新聞。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&family=Noto+Serif+TC:wght@400;500&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <!-- Google Analytics 4 (same property as the resume site) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G54CXENJJD"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-G54CXENJJD');
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container row">
+      <a class="site-mark" href="../../index.html">無人機與製造測試筆記<small>Drone &amp; Manufacturing Test Notes</small></a>
+      <nav class="site-nav">
+        <a href="../../index.html">文章 Posts</a>
+        <a href="../../series/drone/index.html">無人機連載</a>
+        <a href="../../tags/index.html">標籤 Tags</a>
+        <a href="https://albert0731.github.io/ChaoWeiLiao_Resume/">回到履歷 Resume</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <article>
+    <div class="post-head">
+      <h1>無人機螺旋槳選型：直徑、螺距與效率，靜推力測試怎麼做</h1>
+      <div class="title-en">Drone Propeller Selection: Diameter, Pitch and Propeller Efficiency</div>
+      <div class="post-meta">
+        <time datetime="2026-12-05">2026-12-05</time>
+        <div class="tags"><span class="tag-chip"><a href="../../tags/%E7%84%A1%E4%BA%BA%E6%A9%9F%E9%96%8B%E7%99%BC-52-%E9%80%B1.html">無人機開發 52 週</a></span><span class="tag-chip"><a href="../../tags/%E8%9E%BA%E6%97%8B%E6%A7%B3%E9%81%B8%E5%9E%8B.html">螺旋槳選型</a></span><span class="tag-chip"><a href="../../tags/%E8%9E%BA%E6%97%8B%E6%A7%B3.html">螺旋槳</a></span><span class="tag-chip"><a href="../../tags/%E9%9D%9C%E6%8E%A8%E5%8A%9B%E6%B8%AC%E8%A9%A6.html">靜推力測試</a></span><span class="tag-chip"><a href="../../tags/%E6%8C%AF%E5%8B%95.html">振動</a></span><span class="tag-chip"><a href="../../tags/propeller-efficiency.html">propeller efficiency</a></span></div>
+      </div>
+    </div>
+    <div class="lang-section">
+      
+      <div class="prose"><p><strong>摘要：</strong> 螺旋槳是整台無人機最便宜的零件之一，卻決定了懸停要花多少電、機架會被什麼頻率敲，所以螺旋槳選型值得花一點時間算。這篇從槳上那兩個數字講起，用動量理論算槳盤負載，解釋為什麼大槳比較省、又為什麼不能一直加大；接著用槳葉負載看葉片數，最後是靜推力測試要量什麼、怎麼換算成可以比較的數字，順便預告 1× 和槳葉通過頻率。後半是本週無人機新聞與下週看點。</p>
+<p><strong>Summary:</strong> The propeller is one of the cheapest parts on a drone, yet it sets how much power hover costs and which frequencies hammer the frame, so propeller selection deserves some math. This post starts from the two numbers printed on a prop, uses momentum theory to explain disk loading (why bigger props are more efficient, and why you can&#39;t just keep going bigger), looks at blade count through blade loading, and ends with a static thrust test plan for measuring propeller efficiency and a first look at 1× and blade-pass vibration. The second half covers this week&#39;s drone news and what to watch next.</p>
+<hr>
+<h2>開場：從機架那一端，換到槳這一端｜Opening: From the Frame Side to the Prop Side</h2>
+<p><a href="../../2026/11/drone-frame-design-carbon-fiber-stiffness-vibration.html">上一篇談機架</a>時，我假設懸停 6,000 rpm，算出馬達一倍頻 100 Hz、雙葉槳的槳葉通過頻率 200 Hz，再拿去跟機臂的共振頻率比。那個 6,000 rpm 是我隨手設的。真正決定它的，是你選的螺旋槳。</p>
+<p>槳選大一點，懸停轉速會往下掉，省電，但振動頻率也跟著往下，可能剛好掉到機臂的共振帶上。槳選小一點，轉速高、反應快，可是同樣的重量要花更多電。螺旋槳選型說穿了是在耗電、反應和振動之間挑一個你能接受的點，單看「效率最高」那一欄會選錯。</p>
+<p><a href="../../2026/11/drone-thrust-to-weight-ratio-weight-budget.html">〈推重比怎麼抓〉</a>裡我引過 ArduPilot 文件的提醒：不要相信製造商的推力曲線（<a href="https://ardupilot.org/copter/docs/setting-up-for-tuning.html">ArduPilot 調參前設定</a>）。這篇把「那要怎麼自己量」的基本做法講清楚。</p>
+<p>In <a href="../../2026/11/drone-frame-design-carbon-fiber-stiffness-vibration.html">the frame post</a> I assumed a 6,000 rpm hover, which gave a 100 Hz motor 1× and a 200 Hz two-blade pass frequency to compare against arm resonance. I picked that 6,000 rpm out of thin air. What actually sets it is the propeller.</p>
+<p>Go bigger and hover rpm drops: less power, but the vibration frequencies drop too, possibly right into the arm&#39;s resonance band. Go smaller and rpm goes up and response gets quicker, but the same weight costs more power. Propeller selection comes down to picking a point between power, response and vibration that you can live with; sort by &quot;highest efficiency&quot; alone and you&#39;ll pick wrong.</p>
+<p>In <a href="../../2026/11/drone-thrust-to-weight-ratio-weight-budget.html">the thrust-to-weight post</a> I quoted ArduPilot&#39;s warning not to trust manufacturer thrust curves (<a href="https://ardupilot.org/copter/docs/setting-up-for-tuning.html">ArduPilot: Setting Up for Tuning</a>). This post covers the basics of measuring it yourself.</p>
+<hr>
+<h2>1. 槳上那兩個數字：直徑和螺距｜The Two Numbers on the Prop: Diameter and Pitch</h2>
+<p>APC 的命名規則寫得很清楚：槳上用「X」隔開的兩個數字，第一個是直徑（英寸），第二個是螺距，單位是「每轉前進幾英寸」（<a href="https://www.apcprop.com/wp-content/uploads/2023/05/APC-Propeller-Nomenclature.pdf">APC：Propeller Nomenclature</a>）。所以 10×4.5 就是直徑 10 英寸、螺距 4.5 英寸。</p>
+<p>螺距可以想成槳在一種「不打滑」的理想狀態下，每轉一圈往前鑽多遠。用它可以算一個「螺距速度」：螺距 × 轉速。10×4.5 在 6,000 rpm 時，螺距速度是 4.5 × 0.0254 × 6,000 ÷ 60 ≈ 11.4 m/s。多旋翼懸停時機身沒有前進，這個數字沒有直接意義，但它告訴你：同樣的轉速下，螺距越大，每片葉子咬的空氣越多，馬達要出的扭力也越大。</p>
+<p>APC 的 Annie Torres 在《Model Aviation》2021 年 3 月號的訪談裡給過兩條經驗法則（<a href="https://www.modelaviation.com/common-questions-apc-propellers">Model Aviation</a>）：</p>
+<ul>
+<li>懸停和特技適合低螺距比的槳（她舉的例子是 13×4），要高速則用螺距接近直徑的槳。</li>
+<li>直徑加 1 英寸、螺距減 1 英寸，馬達負載大致不變；12×6 的負載約等於 11×7。</li>
+</ul>
+<p>我會把第二條當成換槳時的「負載守恆」粗估：機架尺寸卡住直徑時，想要更多推力只能加螺距，但馬達的扭力負擔一樣會上去。</p>
+<p>APC&#39;s naming rule is simple: two numbers separated by an &quot;X,&quot; the first being diameter in inches and the second pitch in inches per revolution (<a href="https://www.apcprop.com/wp-content/uploads/2023/05/APC-Propeller-Nomenclature.pdf">APC: Propeller Nomenclature</a>). A 10×4.5 is 10 inches across with 4.5 inches of pitch.</p>
+<p>Think of pitch as how far the prop would screw forward in one turn with no slip. Multiply by rpm and you get &quot;pitch speed&quot;: a 10×4.5 at 6,000 rpm gives 4.5 × 0.0254 × 6,000 ÷ 60 ≈ 11.4 m/s. A hovering multirotor isn&#39;t moving forward, so the number has no direct meaning there, but it tells you that at the same rpm, more pitch means each blade bites more air and the motor has to supply more torque.</p>
+<p>Annie Torres of APC gave two rules of thumb in a March 2021 Model Aviation interview (<a href="https://www.modelaviation.com/common-questions-apc-propellers">Model Aviation</a>):</p>
+<ul>
+<li>Hovering and aerobatics suit a low pitch ratio (her example was a 13×4); high speed wants pitch close to diameter.</li>
+<li>One inch more diameter with one inch less pitch keeps the motor load about the same; a 12×6 loads like an 11×7.</li>
+</ul>
+<p>I use the second one as a rough &quot;load conservation&quot; check: when the frame caps your diameter, more thrust has to come from pitch, and the motor&#39;s torque burden goes up just the same.</p>
+<hr>
+<h2>2. 為什麼大槳比較省：槳盤負載｜Why Bigger Props Save Power: Disk Loading</h2>
+<p>動量理論把螺旋槳想成一片理想的「致動盤」。懸停時，產生推力 T 所需的理想功率是（<a href="https://en.wikipedia.org/wiki/Momentum_theory">Momentum theory</a>、<a href="https://en.wikipedia.org/wiki/Disk_loading">Disk loading</a>）：</p>
+<p><strong>P_ideal = T^1.5 / √(2ρA)</strong></p>
+<p>其中 ρ 是空氣密度，A 是槳盤面積（π D²/4）。T/A 就是槳盤負載（disk loading）。把式子改寫一下，每瓦能換到的推力是：</p>
+<p><strong>T / P_ideal = √(2ρ / (T/A))</strong></p>
+<p>這就是大槳省電的原因：同樣的推力，槳盤越大，負載越低，每瓦推力越多。推力固定時，理想功率跟直徑成反比。</p>
+<p>下面是一組<strong>示範計算，不是實測</strong>：一台 2.0 kg 的四軸，懸停時每顆槳出 0.5 kgf（4.90 N），海平面 ρ = 1.225 kg/m³。</p>
+<table>
+<thead>
+<tr>
+<th>槳徑｜Diameter</th>
+<th>槳盤負載｜Disk loading</th>
+<th>誘導速度｜Induced velocity</th>
+<th>理想功率／顆｜Ideal power per rotor</th>
+<th>理想 g/W｜Ideal g/W</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7 in</td>
+<td>197 N/m²</td>
+<td>9.0 m/s</td>
+<td>44.0 W</td>
+<td>11.4</td>
+</tr>
+<tr>
+<td>10 in</td>
+<td>97 N/m²</td>
+<td>6.3 m/s</td>
+<td>30.8 W</td>
+<td>16.2</td>
+</tr>
+<tr>
+<td>13 in</td>
+<td>57 N/m²</td>
+<td>4.8 m/s</td>
+<td>23.7 W</td>
+<td>21.1</td>
+</tr>
+<tr>
+<td>15 in</td>
+<td>43 N/m²</td>
+<td>4.2 m/s</td>
+<td>20.5 W</td>
+<td>24.3</td>
+</tr>
+</tbody></table>
+<p>這張表是理論上限。真實的槳有葉片阻力、葉尖損失、尾流旋轉，實際軸功率會比理想值大。兩者的比值叫 figure of merit（FM）：</p>
+<p><strong>FM = P_ideal / P_軸功率</strong></p>
+<p>FM 沒辦法查表，要自己量（第 4 節）。另外，馬達和電調還有自己的損失，電池端看到的功率又比軸功率再大一截。</p>
+<p>那為什麼不一直加大？我會看三件事：</p>
+<ul>
+<li><strong>機架尺寸。</strong> 槳徑決定軸距，軸距決定機架重量和剛性，又回到上一篇的問題。</li>
+<li><strong>反應速度。</strong> 大槳轉動慣量大，馬達要更久才改變轉速。多旋翼靠改轉速控制姿態，這會拖慢反應（這是我的判斷，實際影響要看馬達扭力餘裕）。</li>
+<li><strong>轉速和振動。</strong> 如果兩支槳的推力係數差不多，推力 T ∝ n²D⁴，懸停轉速大約跟 D² 成反比。假設 10 英寸槳懸停 6,000 rpm，換成 13 英寸只剩約 3,550 rpm，一倍頻從 100 Hz 掉到約 59 Hz，雙葉槳通過頻率從 200 Hz 掉到約 118 Hz。上一篇示範算的機臂頻率在 64 到 150 Hz 之間，這下剛好撞進去。</li>
+</ul>
+<p>最後這點我覺得最常被忽略：換槳之後，機架要回頭再算一次。</p>
+<p><img src="../../assets/images/drone/w49-disk-loading.png" alt="螺旋槳選型：槳盤負載與理想效率，同樣每顆 0.5 kgf 推力，7、10、13、15 英寸槳的理想 g/W（11.4、16.2、21.1、24.3），公式 T/P = √(2ρ/DL)（理論上限，非實測）｜Disk loading vs ideal propeller efficiency at 0.5 kgf per rotor for 7, 10, 13 and 15 inch props (ideal g/W 11.4, 16.2, 21.1, 24.3), formula T/P = √(2ρ/DL) (theoretical upper bound, not measured)"></p>
+<p>Momentum theory treats the prop as an ideal actuator disk. In hover, the ideal power to make thrust T is (<a href="https://en.wikipedia.org/wiki/Momentum_theory">Momentum theory</a>, <a href="https://en.wikipedia.org/wiki/Disk_loading">Disk loading</a>):</p>
+<p><strong>P_ideal = T^1.5 / √(2ρA)</strong></p>
+<p>where ρ is air density and A is disk area (πD²/4). T/A is the disk loading. Rearranged, thrust per watt is <strong>T/P_ideal = √(2ρ/(T/A))</strong>. That&#39;s why big props save power: same thrust, bigger disk, lower loading, more thrust per watt. At fixed thrust, ideal power scales with 1/D.</p>
+<p>The table above is a <strong>demo calculation, not a measurement</strong>: a 2.0 kg quad, 0.5 kgf (4.90 N) per rotor in hover, sea-level ρ = 1.225 kg/m³. It&#39;s a theoretical ceiling. Real blades have profile drag, tip losses and swirl, so shaft power is higher. The ratio is the figure of merit, <strong>FM = P_ideal / P_shaft</strong>, and you have to measure it (section 4). Motor and ESC losses then sit on top of that.</p>
+<p>So why not keep going bigger? Three things I check:</p>
+<ul>
+<li><strong>Frame size.</strong> Diameter sets the wheelbase, which sets frame mass and stiffness, back to last week&#39;s problem.</li>
+<li><strong>Response.</strong> Bigger props have more inertia, so the motor takes longer to change speed. Multirotors steer by changing speed, so response suffers (my judgment; how much depends on the motor&#39;s torque margin).</li>
+<li><strong>RPM and vibration.</strong> If two props have similar thrust coefficients, T ∝ n²D⁴, so hover rpm scales roughly with 1/D². If a 10-inch prop hovers at 6,000 rpm, a 13-inch one drops to about 3,550 rpm: the 1× falls from 100 Hz to about 59 Hz and two-blade pass from 200 Hz to about 118 Hz, right inside the 64–150 Hz arm frequencies from last week&#39;s demo.</li>
+</ul>
+<p>That last point gets missed the most: change the prop, rerun the frame numbers.</p>
+<hr>
+<h2>3. 葉片數和槳葉負載｜Blade Count and Blade Loading</h2>
+<p>槳盤負載看的是整片圓盤，槳葉負載看的是每片葉子有多累。直升機界常用的指標是 C_T/σ，σ 是實度（solidity），也就是葉片面積占槳盤面積的比例：σ = Nc/(πR)，N 是葉片數、c 是平均弦長、R 是半徑（<a href="https://en.wikipedia.org/wiki/Rotor_solidity">Rotor solidity</a>、<a href="https://rotorcraft.arc.nasa.gov/Publications/files/NDARCTheory_v1_6_938.pdf">NASA NDARC Theory</a>）。</p>
+<p>NASA 2024 年一份旋翼設計技術報告引用 Leishman 的說法：C_T/σ 大約有 0.12 的上限，因為這個比值反映的是整片葉子的平均升力係數，再往上翼型就失速了（<a href="https://ntrs.nasa.gov/api/citations/20240002116/downloads/Fundamental_Proprotor_Design_Considerations_v2.pdf">NASA TM-20240002116</a>）。</p>
+<p>這裡有個容易踩的坑：直升機的 C_T 定義是 T/(ρA(ΩR)²)，螺旋槳資料（例如 UIUC 資料庫）用的是 T/(ρn²D⁴)。換算下來，旋翼定義 = 螺旋槳定義 × 4/π³ ≈ 0.129 倍。拿 UIUC 的數字去對 0.12，會差將近八倍。</p>
+<p>這個概念對多旋翼的意義是：</p>
+<ul>
+<li><strong>直徑被機架卡住時，加葉片或加寬弦長是在加 σ。</strong> 同樣推力，每片葉子負擔變小，比較不容易失速。代價是葉片表面積變大，阻力也變大。</li>
+<li><strong>APC 的經驗法則：</strong> 葉形和螺距不變時，三葉槳約等於直徑 90% 的雙葉槳，四葉約 84%（<a href="https://www.modelaviation.com/common-questions-apc-propellers">Model Aviation</a>）。</li>
+<li><strong>小槳不是縮小版的直升機旋翼。</strong> 雷諾數低很多，UIUC 資料庫就列了一篇專門研究小槳雷諾數效應的論文（<a href="https://m-selig.ae.illinois.edu/props/propDB.html">UIUC Propeller Data Site</a>）。0.12 可以當方向，不要當成小槳的設計值。</li>
+</ul>
+<p>Disk loading looks at the whole disk; blade loading looks at how hard each blade works. The rotorcraft metric is C_T/σ, where solidity σ is blade area over disk area: σ = Nc/(πR), with N blades, mean chord c and radius R (<a href="https://en.wikipedia.org/wiki/Rotor_solidity">Rotor solidity</a>, <a href="https://rotorcraft.arc.nasa.gov/Publications/files/NDARCTheory_v1_6_938.pdf">NASA NDARC Theory</a>).</p>
+<p>A 2024 NASA technical memorandum cites Leishman: C_T/σ tops out around 0.12, because the ratio reflects the blade&#39;s average lift coefficient, and beyond that the airfoils stall (<a href="https://ntrs.nasa.gov/api/citations/20240002116/downloads/Fundamental_Proprotor_Design_Considerations_v2.pdf">NASA TM-20240002116</a>).</p>
+<p>One trap: the rotorcraft C_T is T/(ρA(ΩR)²), while propeller data such as UIUC&#39;s uses T/(ρn²D⁴). The rotor version equals the propeller version × 4/π³ ≈ 0.129. Compare a UIUC number directly with 0.12 and you&#39;re off by nearly a factor of eight.</p>
+<p>What it means for multirotors:</p>
+<ul>
+<li><strong>When the frame caps diameter, more blades or wider chord raise σ.</strong> Each blade carries less, so it&#39;s further from stall. The cost is more wetted area and more drag.</li>
+<li><strong>APC&#39;s rule of thumb:</strong> with the same blade shape and pitch, a three-blade prop is about 90% the diameter of an equivalent two-blade, a four-blade about 84% (<a href="https://www.modelaviation.com/common-questions-apc-propellers">Model Aviation</a>).</li>
+<li><strong>Small props aren&#39;t scaled-down helicopter rotors.</strong> Reynolds numbers are much lower; the UIUC database lists a paper devoted to Reynolds number effects in small propellers (<a href="https://m-selig.ae.illinois.edu/props/propDB.html">UIUC Propeller Data Site</a>). Treat 0.12 as a direction, not a design value for small props.</li>
+</ul>
+<hr>
+<h2>4. 靜推力測試：要量什麼、怎麼算｜Static Thrust Testing: What to Measure, What to Compute</h2>
+<p>廠商推力表最大的問題是你不知道它怎麼量的。自己量的話，Tyto Robotics 的建議是同時記錄五個量：電壓、電流、推力、扭力、轉速（<a href="https://www.tytorobotics.com/blogs/articles/how-to-measure-brushless-motor-and-propeller-efficiency">Tyto Robotics：How to Measure Brushless Motor Efficiency</a>）。我會再加上氣溫和氣壓，因為密度會變。</p>
+<p>有了這些，就能算出：</p>
+<ul>
+<li><strong>軸功率</strong> P = Q × ω（扭力 × 角速度，ω = 2πn）。</li>
+<li><strong>槳的效率（g/W）</strong> = 推力 ÷ 軸功率。這是只看槳的數字。</li>
+<li><strong>系統效率（g/W）</strong> = 推力 ÷ (V × I)。這是馬達、電調、槳一起的數字。</li>
+<li><strong>推力與功率係數</strong>：C_T = T/(ρn²D⁴)、C_P = P/(ρn³D⁵)，n 用每秒轉數（<a href="https://m-selig.ae.illinois.edu/props/propDB.html">UIUC Propeller Data Site</a>）。換算成係數之後，不同天、不同轉速的數據才能放在一起比。</li>
+<li><strong>FM</strong> = T^1.5 / (P × √(2ρA))。拿第 2 節的理想值去比，就知道這支槳離理論上限多遠。</li>
+</ul>
+<p>如果只量推力、不量扭力，就只能算系統效率，分不出是槳不好還是馬達不好。Tyto 的文章也提到，系統效率等於槳的效率乘以馬達效率，連換電調都會改變它。</p>
+<p>量測時我會注意這幾點：</p>
+<ul>
+<li><strong>槳裝成推式（pusher）。</strong> Tyto 說氣流反過來吹向治具，結果可能差 3% 到 20%（<a href="https://www.tytorobotics.com/blogs/articles/recommended-propeller-setup-for-static-thrust-tests">Tyto Robotics：Recommended Propeller Setup</a>）。</li>
+<li><strong>離牆、離地、離桌子遠一點。</strong> 一樣是 Tyto 的建議。實機上機臂就在槳下面，Tyto 也提醒機臂會影響實際推力。</li>
+<li><strong>油門一階一階加，每階等幾秒穩定再取樣。</strong></li>
+<li><strong>低負載區的數字別太當真。</strong> Tyto 另一篇做馬達效率圖的文章提到，效率低於 50% 的區段誤差可達 3 個百分點，因為那裡扭力和功率都很小（<a href="https://www.tytorobotics.com/blogs/articles/drone-motor-mapping-without-a-dynamometer">Tyto Robotics：Drone Motor Mapping</a>）。</li>
+<li><strong>同一支槳量兩次。</strong> UIUC 拿自己的數據跟 Ohio State 用不同方法量的數據比，吻合得不錯（<a href="https://m-selig.ae.illinois.edu/props/propDB.html">UIUC</a>），但你自己的治具有沒有重現性，要自己驗。</li>
+</ul>
+<p>另外一個很實用的上限：APC 的建議最高轉速，多旋翼（MR）槳是 105,000 ÷ 直徑（英寸）（<a href="https://www.apcprop.com/technical-information/rpm-limits/">APC：RPM Limits</a>）。我算了一下，這等於把葉尖速度限在 π × 0.0254 × 105,000 ÷ 60 ≈ 140 m/s，大約 0.41 馬赫，跟槳的大小無關。所以這條公式其實是在限葉尖速度。</p>
+<p><img src="../../assets/images/drone/w49-static-test.png" alt="靜推力測試要量的五個量與換算公式：軸功率、槳的 g/W、系統 g/W、C_T、C_P、FM，以及 1× 與槳葉通過頻率（只放定義與公式）｜Static thrust test: five quantities to log and the formulas for shaft power, prop g/W, system g/W, C_T, C_P, FM, plus 1× and blade-pass frequencies (definitions and formulas only)"></p>
+<p>The trouble with manufacturer thrust tables is you don&#39;t know how they were measured. If you measure yourself, Tyto Robotics recommends logging five things at once: voltage, current, thrust, torque and rpm (<a href="https://www.tytorobotics.com/blogs/articles/how-to-measure-brushless-motor-and-propeller-efficiency">Tyto Robotics: How to Measure Brushless Motor Efficiency</a>). I add air temperature and pressure, because density moves.</p>
+<p>From those you get shaft power P = Q × ω; prop efficiency in g/W = thrust ÷ shaft power; system efficiency in g/W = thrust ÷ (V × I); the coefficients C_T = T/(ρn²D⁴) and C_P = P/(ρn³D⁵) with n in rev/s (<a href="https://m-selig.ae.illinois.edu/props/propDB.html">UIUC Propeller Data Site</a>), which let you compare data from different days and speeds; and FM = T^1.5 / (P × √(2ρA)), which tells you how far the prop sits from the ideal in section 2.</p>
+<p>Measure thrust without torque and you only get system efficiency, with no way to tell a bad prop from a bad motor. Tyto also notes that system efficiency is prop efficiency times motor efficiency, and even swapping the ESC changes it.</p>
+<p>What I watch while testing:</p>
+<ul>
+<li><strong>Mount the prop as a pusher.</strong> Tyto says blowing the other way into the fixture can shift results by 3–20% (<a href="https://www.tytorobotics.com/blogs/articles/recommended-propeller-setup-for-static-thrust-tests">Tyto Robotics: Recommended Propeller Setup</a>).</li>
+<li><strong>Keep clear of walls, floor and benches.</strong> Also Tyto&#39;s advice. On the real aircraft the arm sits under the prop, and Tyto notes the arm changes thrust in flight.</li>
+<li><strong>Step the throttle and let each step settle a few seconds before sampling.</strong></li>
+<li><strong>Don&#39;t trust the low-load region much.</strong> Another Tyto article on motor mapping found up to 3 percentage points of error below 50% efficiency, where torque and power are small (<a href="https://www.tytorobotics.com/blogs/articles/drone-motor-mapping-without-a-dynamometer">Tyto Robotics: Drone Motor Mapping</a>).</li>
+<li><strong>Test the same prop twice.</strong> UIUC compared its data against Ohio State measurements taken a different way and found good agreement (<a href="https://m-selig.ae.illinois.edu/props/propDB.html">UIUC</a>), but your own rig&#39;s repeatability is yours to prove.</li>
+</ul>
+<p>One more handy limit: APC&#39;s suggested maximum rpm for multirotor (MR) props is 105,000 ÷ diameter in inches (<a href="https://www.apcprop.com/technical-information/rpm-limits/">APC: RPM Limits</a>). Work it out and that caps tip speed at π × 0.0254 × 105,000 ÷ 60 ≈ 140 m/s, about Mach 0.41, regardless of size. The formula is really a tip-speed limit.</p>
+<hr>
+<h2>5. 預告：1× 和槳葉通過頻率｜Preview: 1× and Blade-Pass Frequency</h2>
+<p>選完槳，振動的頻率也就跟著定了：</p>
+<ul>
+<li><strong>1×（一倍頻）= rpm ÷ 60。</strong> 每轉一圈出現一次的力會落在這裡，最典型的是槳不平衡，馬達軸彎或槳座偏心也是。</li>
+<li><strong>槳葉通過頻率 = N × rpm ÷ 60</strong>，N 是葉片數。ArduPilot 的文件說，多旋翼最大的振動來源通常是槳葉掃過機臂（<a href="https://ardupilot.org/copter/docs/common-vibration-damping.html">ArduPilot：Vibration Damping</a>）。雙葉換三葉，這條線就從 2× 跳到 3×。</li>
+</ul>
+<p>ArduPilot 的濾波文件寫得更直接：多旋翼幾乎所有振動都來自馬達轉速和它的諧波，諧波陷波 <code>INS_HNTCH_HMNCS</code> 最多可以開到基頻的 16 倍；文件也提醒每個陷波都吃 CPU，開三個諧波通常是安全的（<a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html">ArduPilot：Harmonic Notch</a>）。</p>
+<p>這一段先點到為止。這兩條線在日誌裡長什麼樣、怎麼調陷波，之後會專門寫一篇。</p>
+<p>Once the prop is chosen, the vibration frequencies follow:</p>
+<ul>
+<li><strong>1× = rpm ÷ 60.</strong> Anything that pushes once per revolution lands here, prop imbalance most of all, plus bent shafts or off-center adapters.</li>
+<li><strong>Blade-pass frequency = N × rpm ÷ 60</strong>, with N blades. ArduPilot&#39;s docs say the largest vibration source on a copter is usually the blades passing over the arms (<a href="https://ardupilot.org/copter/docs/common-vibration-damping.html">ArduPilot: Vibration Damping</a>). Go from two blades to three and that line jumps from 2× to 3×.</li>
+</ul>
+<p>ArduPilot&#39;s filtering page is blunter: on multicopters virtually all vibration comes from motor rotation and its harmonics. The harmonic notch <code>INS_HNTCH_HMNCS</code> can go up to 16× the base frequency; the docs warn every notch costs CPU and say three harmonics is usually safe (<a href="https://ardupilot.org/copter/docs/common-imu-notch-filtering.html">ArduPilot: Harmonic Notch</a>).</p>
+<p>That&#39;s all for now. What these lines look like in a log and how to tune notches deserves its own post later.</p>
+<hr>
+<h2>6. 選槳前的檢查清單｜Checklist Before You Pick a Prop</h2>
+<ul>
+<li><p><strong>先算槳盤負載。</strong> 用第 2 節的公式代你的重量和槳徑，看理想 g/W 落在哪。</p>
+</li>
+<li><p><strong>機架卡住直徑，就看螺距和葉片數。</strong> 記得 APC 的經驗法則：直徑少 1 吋、螺距多 1 吋，負載差不多。</p>
+</li>
+<li><p><strong>算懸停轉速和 1×、槳葉通過頻率，跟機臂頻率比。</strong></p>
+</li>
+<li><p><strong>量扭力，不要只量推力。</strong> 才分得出槳和馬達。</p>
+</li>
+<li><p><strong>推式安裝、離牆、記氣溫氣壓。</strong></p>
+</li>
+<li><p><strong>檢查轉速上限。</strong> APC MR 槳是 105,000 ÷ 直徑。</p>
+</li>
+<li><p><strong>Work out disk loading first.</strong> Plug your weight and diameter into section 2 and see where ideal g/W lands.</p>
+</li>
+<li><p><strong>If the frame caps diameter, look at pitch and blade count.</strong> Remember the APC rule: one inch less diameter, one inch more pitch, about the same load.</p>
+</li>
+<li><p><strong>Estimate hover rpm, 1× and blade-pass, and compare with arm frequency.</strong></p>
+</li>
+<li><p><strong>Measure torque, not just thrust.</strong> It&#39;s how you separate prop from motor.</p>
+</li>
+<li><p><strong>Pusher mount, clear of walls, log temperature and pressure.</strong></p>
+</li>
+<li><p><strong>Check the rpm limit.</strong> For APC MR props it&#39;s 105,000 ÷ diameter.</p>
+</li>
+</ul>
+<hr>
+<h2>工程師重點｜Engineer&#39;s Takeaways</h2>
+<ol>
+<li><strong>槳盤負載決定效率上限。</strong> 理想功率 P = T^1.5/√(2ρA)，推力固定時跟直徑成反比；真實值再除以 FM。
+<strong>Disk loading sets the efficiency ceiling.</strong> P = T^1.5/√(2ρA), inversely proportional to diameter at fixed thrust; divide by FM for reality.</li>
+<li><strong>大槳省電，但轉速和振動頻率會往下掉。</strong> 換槳要回頭檢查機臂共振。
+<strong>Bigger props save power, but rpm and vibration frequencies drop.</strong> Recheck arm resonance after a prop change.</li>
+<li><strong>靜推力測試要量扭力。</strong> 有扭力才算得出槳的 g/W、C_P 和 FM。
+<strong>Measure torque in static tests.</strong> Without it you can&#39;t get prop g/W, C_P or FM.</li>
+</ol>
+<hr>
+<h2>下週預告｜Next Week</h2>
+<p>下一篇我想接著談無刷馬達：KV、極數和效率圖。這篇講的扭力和轉速，到時候會變成挑馬達的依據。｜Next I want to cover brushless motors: KV, pole count and efficiency maps. The torque and rpm from this post become the basis for choosing a motor.</p>
+<hr>
+<h2>本週無人機大新聞｜This Week&#39;s Big Drone News</h2>
+<h3>1. 勁蜂四型首飛：Kratos 與中科院公布九鵬測試結果｜Mighty Hornet IV Flies: Kratos and NCSIST Report Jiupeng Test</h3>
+<p>Kratos 12/4（美國時間）發布新聞稿，和中科院共同宣布「勁蜂四型」（Mighty Hornet IV）10 月初在九鵬基地完成首次任務，高度、速度、航程、續航和終端攻擊角度都超過要求，最後以終端俯衝命中模擬目標（<a href="https://www.kratosdefense.com/newsroom/kratos-and-taiwans-ncsist-achieve-successful-first-mighty-hornet-iv-mission-in-taiwan">Kratos 新聞稿</a>）。勁蜂四型以 Kratos 的 Firejet（MQM-178）靶機改裝，搭配中科院的光學感測器、彈頭與導控通訊；雙方目標是向台灣大量交付（<a href="https://def.ltn.com.tw/article/breakingnews/5664081">自由軍武頻道</a>）。</p>
+<p>靶機改攻擊機，最大的好處是機體和產線都已經存在。我比較好奇的是「大量」到底多大，以及中科院那幾個次系統的產能跟不跟得上。</p>
+<p>Kratos announced on December 4 (US time), jointly with Taiwan&#39;s NCSIST, that the Mighty Hornet IV completed its first mission at the Jiupeng range in early October, exceeding requirements for altitude, speed, range, endurance and terminal attack angle and finishing with a terminal dive onto a simulated target (<a href="https://www.kratosdefense.com/newsroom/kratos-and-taiwans-ncsist-achieve-successful-first-mighty-hornet-iv-mission-in-taiwan">Kratos</a>). It&#39;s a modified Firejet (MQM-178) target drone with NCSIST&#39;s optical sensor, warhead and guidance/communications; the goal is delivery in quantity to Taiwan (<a href="https://def.ltn.com.tw/article/breakingnews/5664081">Liberty Times Defense</a>).</p>
+<p>Turning a target drone into a strike drone means the airframe and production line already exist. What I want to know is how big &quot;quantity&quot; is, and whether NCSIST&#39;s subsystems can keep pace.</p>
+<h3>2. 國防預算初審：無人機案成為刪凍焦點，59 案保留｜Taiwan Defense Budget First Review: Drone Items in Focus, 59 Items Held</h3>
+<p>立法院外交及國防委員會 12/2 初審國防部預算，當天完成陸軍、海軍第一輪，合計 79 案凍結、2 案減列、45 案暫時保留。國民黨立委馬文君針對無人機、反無人機與無人載具提 23 案，擬減列約 20.6 億元、凍結約 142.5 億元，當天 12 案凍結、10 案保留、1 案照列；其中包括陸軍以國防創新小組（DIO）模式少量採購的地面無人運輸載具、多軸旋翼遊蕩彈藥（<a href="https://news.ltn.com.tw/news/politics/breakingnews/5661033">自由時報</a>）。12/3 續審，空軍 2,928.9 萬元的「軍事營區無人載具巡查試行驗證案」也被提案刪減，最後保留（<a href="https://news.ltn.com.tw/news/politics/breakingnews/5661570">自由時報</a>）。軍聞社說，631 案公開預算完成第一輪，59 案保留，最快兩週後第二輪（<a href="https://mna.mnd.gov.tw/news/detail/?UserKey=fc5afa0f-c844-4a54-9b87-b46084eb8bc8">軍聞社</a>）。</p>
+<p>空軍在會中說明，這個巡查案不是 DIO 案，重點是巡檢程序：以前的小型無人機要全程手動飛，這次改成預設路徑自動飛。</p>
+<p>我在意的是 DIO 那類「先少量買、做效益評估」的案子。這種案子金額不大，卻是國內廠商拿到第一筆部隊回饋的地方，整案刪掉，傷的是迭代速度。</p>
+<p>The Foreign and National Defense Committee began its first-round review of the defense budget on December 2. After the Army and Navy portions, 79 items were frozen, 2 cut and 45 held. KMT legislator Ma Wen-chun filed 23 motions on drones, counter-drone systems and unmanned vehicles, seeking about NT$2.06 billion in cuts and NT$14.25 billion in freezes; that day 12 were frozen, 10 held and 1 passed as proposed. They included small Army purchases under the Defense Innovation Office (DIO) model for evaluation, such as unmanned ground transport vehicles and multirotor loitering munitions (<a href="https://news.ltn.com.tw/news/politics/breakingnews/5661033">Liberty Times</a>). On December 3, an NT$29.289 million Air Force trial for unmanned base patrols also drew cut motions and was held (<a href="https://news.ltn.com.tw/news/politics/breakingnews/5661570">Liberty Times</a>). The Military News Agency said the first round of 631 public items is done, with 59 held for a second round as early as two weeks later (<a href="https://mna.mnd.gov.tw/news/detail/?UserKey=fc5afa0f-c844-4a54-9b87-b46084eb8bc8">MNA</a>).</p>
+<p>The Air Force explained that the patrol trial isn&#39;t a DIO item and is about procedure: its small drones have been flown fully by hand, and this trial flies them on preset routes.</p>
+<p>The DIO-style &quot;buy a few, evaluate&quot; items are what I watch. They&#39;re small, but they&#39;re where local makers get their first feedback from units. Cutting them whole slows the iteration loop.</p>
+<h3>3. 松山機場疑似無人機，暫停起降 15 分鐘｜Suspected Drone Halts Taipei Songshan Airport for 15 Minutes</h3>
+<p>12/2 晚間 8:48，松山機場接獲機師通報復興北路上空疑似有無人機，機場暫停起降到 9:03，影響 4 架次。民航局表示天色昏暗，無法確認亮點身分，目前無從開罰（<a href="https://news.tvbs.com.tw/life/4060377">TVBS</a>）。</p>
+<p>這件事技術上的重點是「確認不了」。光靠目視通報，晚上幾乎不可能判斷是不是無人機，更別說找到操作者。我猜 Remote ID 執法和機場周邊的偵測設備，會被這種事件推著往前走。</p>
+<p>At 8:48 pm on December 2, a pilot reported a suspected drone over Fuxing North Road near Taipei Songshan Airport. Operations paused until 9:03, affecting four flights. The CAA said it was too dark to identify the light, so there&#39;s no basis for a fine yet (<a href="https://news.tvbs.com.tw/life/4060377">TVBS</a>).</p>
+<p>The technical point is &quot;couldn&#39;t confirm.&quot; Visual reports at night can barely tell whether it was a drone, let alone find the operator. My guess is that Remote ID enforcement and airport detection get pushed forward by incidents like this.</p>
+<h3>4. Archer 完成收購 Boeing 的 Wisk、Insitu、SkyGrid｜Archer Closes Purchase of Boeing&#39;s Wisk, Insitu and SkyGrid</h3>
+<p>Archer 12/2 宣布完成收購 Wisk、SkyGrid 和 Insitu，Boeing 以取得 Archer 股權作為對價，成為最大股東。新聞稿說，三家公司帶來近 200 萬小時的自主飛行時數、超過 3,500 架在役無人機，以及年營收超過 2 億美元、橫跨 35 國的國防業務（公司自述）；Wisk 和 SkyGrid 併入空中計程車與 AI 部門，Insitu 相對獨立運作（<a href="https://www.investors.archer.com/news/news-details/2026/Archer-Closes-Acquisition-of-Boeings-Wisk-Insitu-and-SkyGrid-Adding-Significant-Revenue-Generating-Operations-to-Its-Business/default.aspx">Archer 新聞稿</a>）。</p>
+<p>一家 eVTOL 新創，接手做了幾十年無人機的 Insitu。我猜真正值錢的是飛行數據和國防客戶關係，不是機型本身。</p>
+<p>Archer said on December 2 that it closed its acquisition of Wisk, SkyGrid and Insitu, with Boeing taking an equity stake and becoming its largest shareholder. Per the release, the three bring nearly two million autonomous flight hours, more than 3,500 fielded UAS and a defense business with over $200 million in annual revenue across 35 countries (company figures); Wisk and SkyGrid join the air taxi and AI unit while Insitu runs more independently (<a href="https://www.investors.archer.com/news/news-details/2026/Archer-Closes-Acquisition-of-Boeings-Wisk-Insitu-and-SkyGrid-Adding-Significant-Revenue-Generating-Operations-to-Its-Business/default.aspx">Archer</a>).</p>
+<p>An eVTOL startup now owns Insitu, which has been building drones for decades. My guess is the real value is the flight data and defense customer relationships, not the airframes.</p>
+<h3>5. Vector Defense 交出 Drone Dominance 第二階段首批無人機｜Vector Defense Delivers First Drone Dominance Phase II Drones</h3>
+<p>猶他州 Vector Defense 12/3 慶祝在美國國防部 Drone Dominance Gauntlet 第二階段的首批交機，州長 Cox 到廠參觀還親手組了一架。執行長說現場看到的約是首批訂單的一半，大約 5,000 架無人機和 5,000 套配套的「halo」（<a href="https://www.deseret.com/business/2026/12/04/cox-drones-vector-military-utah/">Deseret News</a>）。報導也提到 Drone Dominance 是一個兩年、11 億美元的計畫。</p>
+<p>執行長說「如果不能量產，創新就沒有意義」。跟<a href="../../2026/11/drone-frame-design-carbon-fiber-stiffness-vibration.html">上一篇</a>提到的台灣委製、商購案重啟放在一起看，量產能力已經是評分項目了。</p>
+<p>Utah&#39;s Vector Defense marked its first deliveries under Phase II of the DoD&#39;s Drone Dominance Gauntlet on December 3, with Governor Cox touring the plant and building a drone. The CEO said what was on display was about half the initial order, roughly 5,000 drones and 5,000 associated &quot;halos&quot; (<a href="https://www.deseret.com/business/2026/12/04/cox-drones-vector-military-utah/">Deseret News</a>). The report describes Drone Dominance as a two-year, $1.1 billion program.</p>
+<p>The CEO&#39;s line, &quot;Innovation is absolutely irrelevant if you don&#39;t have the ability to manufacture at scale,&quot; fits with Taiwan&#39;s procurement restart from <a href="../../2026/11/drone-frame-design-carbon-fiber-stiffness-vibration.html">the last post</a>: production capacity is now part of the score.</p>
+<h3>本週短訊｜Briefs</h3>
+<ul>
+<li>陸軍辦理下半年無人機訓測評鑑，把 Altius-600M 攻擊型無人機納入，重點是任務整備、目標辨識和「雙機協同攻擊」（<a href="https://tw.news.yahoo.com/%E9%99%B8%E8%BB%8D%E7%84%A1%E4%BA%BA%E6%A9%9F%E8%A9%95%E9%91%91-altius-600m%E9%A9%97%E8%AD%89%E9%9B%99%E6%A9%9F%E5%8D%94%E5%90%8C%E6%94%BB%E6%93%8A-051555851.html">中央社</a>）。｜Taiwan&#39;s Army added the Altius-600M to its drone evaluation, focusing on two-aircraft coordinated attack.</li>
+<li>Elroy Air 12/2 完成與 SPAC 合併，募得約 1.75 億美元，12/3 在 Nasdaq 掛牌；Chaparral 設計載重 500 磅以上、航程最遠 450 英里，由 Kratos 生產（<a href="https://www.businesswire.com/news/home/20261202599024/en/Elroy-Air-and-Inflection-Point-Acquisition-Corp.-VII-Complete-Business-Combination">Business Wire</a>）。｜Elroy Air closed its SPAC merger with about $175M raised and listed on Nasdaq December 3.</li>
+<li>Speedbird 12/1 宣布取得葡萄牙 ANAC 依 EASA SORA 2.5 核發的 SAIL III 授權，可在每平方公里最多 5 萬人的都會區飛 BVLOS 醫院配送；公司稱是歐盟首例（<a href="https://dronenr.com/2026/12/04/speedbird-sail-iii-hospital-drone-portugal/">dronenr</a>）。｜Speedbird got a SAIL III authorization in Portugal for BVLOS hospital deliveries over dense urban areas.</li>
+<li>Elbit 11/30 實彈展示 Iron Hawk 攔截無人機，前臂大小的四軸，靠外部雷達和光電引導，水平射程數百公尺（<a href="https://breakingdefense.com/2026/12/elbit-unveils-iron-hawk-drone-interceptor-for-mobile-forces-and-site-defense/">Breaking Defense</a>）。｜Elbit demonstrated its Iron Hawk quadcopter interceptor on November 30.</li>
+<li>法國 DGA 11/30 說，下單約兩個月後，11 月開始交付國產 Gobi Zephyr 攔截無人機；以撞擊摧毀目標、半徑 10 公里、時速最高 350 公里（<a href="https://thedefensepost.com/2026/11/30/france-gets-first-homegrown-gobi-zephyr-interceptor-drones-two-months-after-order/">The Defense Post</a>）。｜France began receiving Gobi Zephyr interceptors in November, two months after ordering.</li>
+<li>科威特與 EOS 約 4.83 億美元的全國反無人機合約修約後生效，24 個月分期交付，EOS 仍在申請出口許可（<a href="https://airdefensewire.com/kuwaits-483m-eos-counter-drone-contract-comes-into-force-after-amendment/">Air Defense Wire</a>）。｜Kuwait&#39;s ~$483M EOS counter-drone contract is now in force.</li>
+<li>美國空軍 AFWERX 以 TACFI 擴大 Base Operations 的基地反無人機分析案，最多 200 萬美元、到 2028 年初（<a href="https://defensescoop.com/2026/12/04/afwerx-counter-drone-analytics-prototype-base-operations/">DefenseScoop</a>）。｜AFWERX expands a counter-drone analytics prototype by up to $2M.</li>
+</ul>
+<hr>
+<h2>下週可能發展｜What to Watch Next Week</h2>
+<ul>
+<li><strong>12/7（一）FAA Part 108（BVLOS）法定期限。</strong> 最終規則 7/10 起在白宮 OIRA 審查，AvWeb 12/3 報導時還沒公布；12/7 是法定期限，不是公布日（<a href="https://avweb.com/aviation-news/faa-deadline-part-108-approaches/">AvWeb</a>）。｜<strong>Dec 7:</strong> Part 108&#39;s statutory deadline; still under OIRA review since July 10 as of AvWeb&#39;s Dec 3 report; it is not a publication date.</li>
+<li><strong>12/7 DIU 長程打擊挑戰提案截止</strong>（美東時間）。｜<strong>Dec 7:</strong> submissions close for DIU&#39;s Extended Range Strike Gauntlet II.（<a href="https://www.diu.mil/work-with-us/submit-solution/PROJ00725">DIU</a>）</li>
+<li><strong>接下來兩週：國防預算第二輪。</strong> 59 案保留，軍聞社說最快兩週後逐案討論。｜<strong>Next two weeks:</strong> Taiwan&#39;s defense budget second round on 59 held items.（<a href="https://mna.mnd.gov.tw/news/detail/?UserKey=fc5afa0f-c844-4a54-9b87-b46084eb8bc8">軍聞社</a>）</li>
+<li><strong>再過幾天，12/15 海軍 280 架垂直起降無人機開標。</strong>｜<strong>Dec 15:</strong> bids open for the Navy&#39;s 280 VTOL drones.（<a href="https://def.ltn.com.tw/article/breakingnews/5643200">自由軍武頻道</a>）</li>
+</ul>
+<hr>
+<p><strong>Albert｜無人機工程師｜Drone Engineer</strong></p>
+<p>履歷｜Resume：<a href="https://cwliao.com">cwliao.com</a></p>
+<p>連載頁｜Series：<a href="../../series/drone/index.html">無人機開發 52 週｜Drone Dev in 52 Weeks</a></p>
+</div>
+    </div>
+    
+  </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container row">
+      <span>ChaoWei Liao — 無人機系統、量產測試與驗證的工程筆記，繁中與英文對照。</span>
+      <span>
+        <a href="../../feed.xml">RSS</a> ·
+        <a href="https://albert0731.github.io/ChaoWeiLiao_Resume/">ChaoWei Liao 履歷 / Resume</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
