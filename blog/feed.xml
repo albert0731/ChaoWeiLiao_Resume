@@ -6,6 +6,13 @@
   <description>無人機系統、量產測試與驗證的工程筆記，繁中與英文對照。</description>
   <language>zh-tw</language>
   <item>
+    <title>無人機螺旋槳選型：直徑、螺距與效率，靜推力測試怎麼做｜Drone Propeller Selection: Diameter, Pitch and Propeller Efficiency</title>
+    <link>https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-propeller-selection-diameter-pitch-efficiency.html</link>
+    <guid isPermaLink="true">https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-propeller-selection-diameter-pitch-efficiency.html</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <description>無人機螺旋槳選型：用槳盤負載算直徑和效率的關係，用槳葉負載看葉片數，再講靜推力測試要量哪五個量、怎麼算 g/W 和 FM。附本週無人機新聞。</description>
+  </item>
+  <item>
     <title>無人機機架設計：碳纖維、剛性與振動，共振頻率怎麼抓｜Drone Frame Design: Carbon Fiber Frames, Stiffness and Vibration</title>
     <link>https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/11/drone-frame-design-carbon-fiber-stiffness-vibration.html</link>
     <guid isPermaLink="true">https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/11/drone-frame-design-carbon-fiber-stiffness-vibration.html</guid>
