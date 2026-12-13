@@ -4,7 +4,7 @@ titleEn: "BLDC Motors: KV, Poles and Efficiency Maps for Drone Builders"
 date: "2026-12-12"
 slug: bldc-motor-kv-poles-efficiency-map
 series: drone
-draft: true
+draft: false
 tags: ["無人機開發 52 週", "無刷馬達", "BLDC motor KV", "馬達效率", "釹鐵硼磁鐵", "供應鏈"]
 excerpt: "無刷馬達入門：KV 和扭力常數其實是同一個數字，極數決定電調要換相多快，銅損鐵損決定效率圖長什麼樣，最後談釹鐵硼磁鐵的供應風險。附本週無人機新聞。"
 excerptEn: "BLDC motor KV explained: KV vs torque constant, pole count and eRPM, copper and iron losses, reading efficiency maps, and NdFeB magnet supply risk."
