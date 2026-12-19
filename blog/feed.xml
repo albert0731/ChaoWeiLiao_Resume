@@ -6,6 +6,13 @@
   <description>無人機系統、量產測試與驗證的工程筆記，繁中與英文對照。</description>
   <language>zh-tw</language>
   <item>
+    <title>推力台實測：怎麼量出可信的馬達數據，誤差從哪裡來｜Thrust Stand Testing: How to Get Motor Data You Can Trust</title>
+    <link>https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-thrust-stand-testing-motor-data-error-budget.html</link>
+    <guid isPermaLink="true">https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-thrust-stand-testing-motor-data-error-budget.html</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <description>推力台實測：先講推力、扭力、電壓、電流、轉速怎麼換成 g/W 和效率，再列荷重元、牆面效應、線材、溫度的誤差，最後接到飛控的推力曲線。附本週新聞。</description>
+  </item>
+  <item>
     <title>無刷馬達入門：KV、極數與效率圖，挑馬達前先算這幾個數｜BLDC Motors: KV, Poles and Efficiency Maps for Drone Builders</title>
     <link>https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/bldc-motor-kv-poles-efficiency-map.html</link>
     <guid isPermaLink="true">https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/bldc-motor-kv-poles-efficiency-map.html</guid>

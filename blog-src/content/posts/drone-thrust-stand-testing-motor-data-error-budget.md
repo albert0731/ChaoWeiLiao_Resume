@@ -4,7 +4,7 @@ titleEn: "Thrust Stand Testing: How to Get Motor Data You Can Trust"
 date: "2026-12-19"
 slug: drone-thrust-stand-testing-motor-data-error-budget
 series: drone
-draft: true
+draft: false
 tags: ["無人機開發 52 週", "推力測試", "推力台", "馬達效率", "誤差分析", "thrust stand"]
 excerpt: "推力台實測：先講推力、扭力、電壓、電流、轉速怎麼換成 g/W 和效率，再列荷重元、牆面效應、線材、溫度的誤差，最後接到飛控的推力曲線。附本週新聞。"
 excerptEn: "Thrust stand testing for drones: turn thrust, torque, voltage, current and rpm into g/W, budget the errors, and feed the curve to the flight controller."
