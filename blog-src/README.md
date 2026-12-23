@@ -48,12 +48,20 @@ runs server-side.
    page, `feed.xml`, `sitemap.xml`, `.nojekyll`) from `content/posts/` and
    `data/drone-series-config.js`.
 
-3. **Preview locally** before opening a PR — serve the repo's *parent*
+3. **Check.** From the repo root:
+   ```bash
+   python3 blog-src/tools/blog_check.py --build
+   ```
+   This rebuilds in a temp copy and verifies GA on every published page,
+   no TODO/bot-workaround comments in published output, and that the series
+   page only previews next week. GitHub Actions runs the same command.
+
+4. **Preview locally** before opening a PR — serve the repo's *parent*
    directory so the `/ChaoWeiLiao_Resume/blog/` prefix in `config.js`
    resolves, e.g. symlink/copy this repo into a scratch folder named
    `ChaoWeiLiao_Resume` and run `python3 -m http.server` from one level up.
 
-4. **PR.** Commit both the new file(s) under `content/posts/` (and any new
+5. **PR.** Commit both the new file(s) under `content/posts/` (and any new
    images) and the regenerated `/blog` output in the same PR — the build
    output is what GitHub Pages serves, so it must never drift from source.
 
