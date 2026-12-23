@@ -1,0 +1,109 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3:*)",
+      "Bash(python:*)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git checkout:*)",
+      "Bash(git branch:*)",
+      "Bash(git check-ignore:*)",
+      "Bash(git fetch:*)",
+      "Bash(git stash:*)",
+      "Bash(git restore:*)",
+      "Bash(git config --get:*)",
+      "Bash(git show:*)",
+      "Bash(echo:*)",
+      "Bash(ls:*)",
+      "Bash(cat:*)",
+      "Bash(head:*)",
+      "Bash(tail:*)",
+      "Bash(wc:*)",
+      "Bash(grep:*)",
+      "Bash(rg:*)",
+      "Bash(find:*)",
+      "Bash(mkdir:*)",
+      "Bash(test:*)",
+      "Bash(sed -n:*)",
+      "Bash(ps:*)",
+      "Bash(pwd:*)",
+      "Bash(sort:*)",
+      "Bash(uniq:*)",
+      "Bash(python3 blog-src/tools/blog_check.py:*)",
+      "Bash(npm --prefix blog-src:*)",
+      "Read",
+      "Edit",
+      "Write",
+      "Task"
+    ],
+    "deny": [
+      "Bash(git push --force:*)",
+      "Bash(git push:*)",
+      "Bash(rm -rf /:*)",
+      "Bash(env:*)",
+      "Bash(printenv:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(python -c:*)",
+      "Bash(node -e:*)",
+      "Bash(node --eval:*)",
+      "Bash(bash:*)",
+      "Bash(sh:*)",
+      "Read(//etc/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/box/.claude/hooks/deny-forbidden-bash.py || echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"guard failed: deny-forbidden-bash.py did not run\"}}'",
+            "timeout": 10,
+            "statusMessage": "Checking Bash against box rules..."
+          }
+        ]
+      },
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/box/.claude/hooks/deny-bad-read.py || echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"guard failed: deny-bad-read.py did not run\"}}'",
+            "timeout": 10,
+            "statusMessage": "Checking Read path/size..."
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/box/.claude/hooks/deny-bad-edit.py || echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"guard failed: deny-bad-edit.py did not run\"}}'",
+            "timeout": 10,
+            "statusMessage": "Checking write path / read-before-edit..."
+          }
+        ]
+      },
+      {
+        "matcher": "Grep|Glob",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 /home/box/.claude/hooks/deny-bad-search.py || echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"guard failed: deny-bad-search.py did not run\"}}'",
+            "timeout": 10,
+            "statusMessage": "Checking Grep|Glob..."
+          }
+        ]
+      }
+    ]
+  }
+}
