@@ -6,6 +6,13 @@
   <description>無人機系統、量產測試與驗證的工程筆記，繁中與英文對照。</description>
   <language>zh-tw</language>
   <item>
+    <title>ESC 原理：從 PWM 到 DShot，油門訊號怎麼變成馬達轉速｜ESC Basics: From PWM to DShot, How a Throttle Signal Becomes Motor Speed</title>
+    <link>https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-esc-basics-pwm-oneshot-dshot-protocols.html</link>
+    <guid isPermaLink="true">https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-esc-basics-pwm-oneshot-dshot-protocols.html</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <description>ESC 原理：拆解三相橋、六步換相與死區，比較 PWM、OneShot 與 DShot 的訊號長度與更新率，並說明選型與零件來源查核。附本週新聞。</description>
+  </item>
+  <item>
     <title>推力台實測：怎麼量出可信的馬達數據，誤差從哪裡來｜Thrust Stand Testing: How to Get Motor Data You Can Trust</title>
     <link>https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-thrust-stand-testing-motor-data-error-budget.html</link>
     <guid isPermaLink="true">https://albert0731.github.io/ChaoWeiLiao_Resume/blog/2026/12/drone-thrust-stand-testing-motor-data-error-budget.html</guid>
