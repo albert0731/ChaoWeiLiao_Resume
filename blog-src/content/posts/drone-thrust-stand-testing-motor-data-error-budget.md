@@ -318,7 +318,7 @@ Pairing Zipline with Prime Air reflects different hub footprints; the MK30's 5 l
 
 ---
 
-**Albert｜無人機工程師｜Drone Engineer**
+**ChaoWei｜無人機工程師｜Drone Engineer**
 
 履歷｜Resume：[cwliao.com](https://cwliao.com)
 

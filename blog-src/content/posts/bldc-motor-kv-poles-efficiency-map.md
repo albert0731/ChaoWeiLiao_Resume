@@ -285,7 +285,7 @@ Ten thousand a year is a design figure with no track record yet. "Build drones o
 
 ---
 
-**Albert｜無人機工程師｜Drone Engineer**
+**ChaoWei｜無人機工程師｜Drone Engineer**
 
 履歷｜Resume：[cwliao.com](https://cwliao.com)
 
