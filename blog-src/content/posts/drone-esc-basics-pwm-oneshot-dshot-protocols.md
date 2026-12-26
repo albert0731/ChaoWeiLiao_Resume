@@ -4,7 +4,7 @@ titleEn: "ESC Basics: From PWM to DShot, How a Throttle Signal Becomes Motor Spe
 date: "2026-12-26"
 slug: drone-esc-basics-pwm-oneshot-dshot-protocols
 series: drone
-draft: true
+draft: false
 tags: ["無人機開發 52 週", "電子調速器", "ESC", "DShot", "PWM", "六步換相"]
 excerpt: "ESC 原理：拆解三相橋、六步換相與死區，比較 PWM、OneShot 與 DShot 的訊號長度與更新率，並說明選型與零件來源查核。附本週新聞。"
 excerptEn: "ESC basics for drones: how the three-phase bridge and six-step commutation spin a motor, how PWM, OneShot and DShot compare, and how to choose a protocol."
