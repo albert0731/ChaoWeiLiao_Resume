@@ -262,7 +262,7 @@ Reuters reported on November 20 that drone software company Auterion and Ukraine
 
 ---
 
-**Albert｜無人機工程師｜Drone Engineer**
+**ChaoWei｜無人機工程師｜Drone Engineer**
 
 履歷｜Resume：[cwliao.com](https://cwliao.com)
 

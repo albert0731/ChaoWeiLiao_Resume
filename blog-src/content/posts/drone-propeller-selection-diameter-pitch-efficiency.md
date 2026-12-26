@@ -319,7 +319,7 @@ The CEO's line, "Innovation is absolutely irrelevant if you don't have the abili
 
 ---
 
-**Albert｜無人機工程師｜Drone Engineer**
+**ChaoWei｜無人機工程師｜Drone Engineer**
 
 履歷｜Resume：[cwliao.com](https://cwliao.com)
 
